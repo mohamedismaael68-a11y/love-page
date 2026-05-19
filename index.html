@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>صفحة الذكريات ❤</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow:hidden;
+}
+
+/* LOGIN */
+
+.login-page{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),
+url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070');
+
+background-size:cover;
+background-position:center;
+overflow:hidden;
+position:relative;
+}
+
+.login-page::before{
+content:'';
+position:absolute;
+width:600px;
+height:600px;
+background:rgba(255,0,128,.15);
+border-radius:50%;
+filter:blur(100px);
+animation:moveGlow 8s infinite alternate;
+}
+
+@keyframes moveGlow{
+from{
+transform:translate(-200px,-100px);
+}
+to{
+transform:translate(200px,100px);
+}
+}
+
+.login-box{
+position:relative;
+z-index:2;
+
+width:90%;
+max-width:430px;
+
+padding:50px 35px;
+
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+
+backdrop-filter:blur(18px);
+
+border-radius:35px;
+
+text-align:center;
+
+box-shadow:0 0 50px rgba(255,20,147,.4);
+
+animation:fadeUp 1s ease;
+}
+
+.login-box h1{
+font-size:48px;
+color:#ff7bc0;
+margin-bottom:10px;
+text-shadow:0 0 20px #ff0080;
+}
+
+.login-box p{
+color:#ddd;
+margin-bottom:30px;
+}
+
+.input-box{
+margin-bottom:20px;
+}
+
+.input-box input{
+width:100%;
+padding:18px;
+
+border:none;
+outline:none;
+
+border-radius:18px;
+
+background:rgba(255,255,255,.1);
+
+color:white;
+font-size:17px;
+}
+
+.input-box input::placeholder{
+color:#ddd;
+}
+
+.login-btn{
+width:100%;
+padding:18px;
+
+border:none;
+border-radius:18px;
+
+background:linear-gradient(45deg,#ff0080,#ff4da6);
+
+color:white;
+font-size:20px;
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.4s;
+}
+
+.login-btn:hover{
+transform:translateY(-5px) scale(1.03);
+box-shadow:0 10px 30px rgba(255,20,147,.5);
+}
+
+.error{
+margin-top:15px;
+color:#ff5e5e;
+display:none;
+}
+
+/* MAIN */
+
+.main-page{
+display:none;
+}
+
+section{
+padding:120px 8%;
+}
+
+.hero{
+height:100vh;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+
+background:
+radial-gradient(circle at center,rgba(255,0,128,.25),transparent 60%),
+#050505;
+}
+
+.hero h1{
+font-size:95px;
+color:#ff7bc0;
+text-shadow:0 0 35px #ff0080;
+animation:pulse 2s infinite alternate;
+}
+
+.hero p{
+margin-top:30px;
+max-width:950px;
+font-size:30px;
+line-height:2;
+color:#ffe1ee;
+}
+
+.section-title{
+text-align:center;
+font-size:75px;
+margin-bottom:80px;
+color:#ff7bc0;
+text-shadow:0 0 20px #ff0080;
+}
+
+.timeline{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.glass-card{
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.15);
+
+padding:40px;
+
+border-radius:30px;
+
+backdrop-filter:blur(15px);
+
+transition:.5s;
+}
+
+.glass-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(255,20,147,.2);
+}
+
+.glass-card h2{
+font-size:38px;
+margin-bottom:20px;
+color:#ff8ec9;
+}
+
+.glass-card p{
+font-size:22px;
+line-height:2;
+color:#f5dce7;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+text-align:center;
+}
+
+.timer{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:70px;
+}
+
+.time-box{
+width:190px;
+height:190px;
+
+background:rgba(255,255,255,.08);
+
+border-radius:35px;
+
+backdrop-filter:blur(15px);
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+border:1px solid rgba(255,255,255,.15);
+}
+
+.time-box span{
+font-size:55px;
+font-weight:bold;
+color:#ff7bc0;
+}
+
+.time-box p{
+margin-top:10px;
+font-size:25px;
+}
+
+/* QUOTES */
+
+.quote{
+max-width:1000px;
+
+margin:120px auto;
+
+text-align:center;
+
+font-size:42px;
+line-height:2;
+
+color:#ffe2ef;
+
+opacity:.9;
+transition:.5s;
+}
+
+.quote:hover{
+transform:scale(1.05);
+opacity:1;
+}
+
+/* FLIP CARDS */
+
+.cards-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+}
+
+.flip-card{
+background:transparent;
+height:350px;
+perspective:1000px;
+cursor:pointer;
+}
+
+.flip-inner{
+position:relative;
+width:100%;
+height:100%;
+
+transition:transform .8s;
+transform-style:preserve-3d;
+}
+
+.flip-card.active .flip-inner{
+transform:rotateY(180deg);
+}
+
+.flip-front,
+.flip-back{
+position:absolute;
+
+width:100%;
+height:100%;
+
+backface-visibility:hidden;
+
+border-radius:30px;
+padding:35px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+
+background:rgba(255,255,255,.08);
+
+border:1px solid rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+}
+
+.flip-front h2{
+font-size:35px;
+color:#ff7bc0;
+}
+
+.flip-front span{
+font-size:90px;
+margin-top:20px;
+}
+
+.flip-back{
+transform:rotateY(180deg);
+}
+
+.flip-back p{
+font-size:24px;
+line-height:2;
+color:#ffe1ee;
+}
+
+/* GALLERY */
+
+.gallery-grid{
+columns:3 300px;
+gap:20px;
+}
+
+.gallery-grid img{
+width:100%;
+margin-bottom:20px;
+border-radius:30px;
+transition:.7s;
+}
+
+.gallery-grid img:hover{
+transform:scale(1.04);
+}
+
+/* POEMS */
+
+.poems-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:40px;
+}
+
+.poem-card{
+
+min-height:450px;
+
+padding:50px;
+
+border-radius:40px;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.12),
+rgba(255,255,255,.05)
+);
+
+border:1px solid rgba(255,255,255,.15);
+
+backdrop-filter:blur(18px);
+
+box-shadow:
+0 20px 40px rgba(255,20,147,.15);
+
+transition:.6s;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+}
+
+.poem-card:hover{
+transform:
+translateY(-15px)
+scale(1.03);
+
+box-shadow:
+0 30px 60px rgba(255,20,147,.3);
+}
+
+.poem-card h2{
+font-size:45px;
+margin-bottom:35px;
+color:#ff7bc0;
+text-shadow:0 0 20px #ff0080;
+}
+
+.poem-card p{
+font-size:28px;
+line-height:2.3;
+color:#ffe1ee;
+}
+
+/* MUSIC BUTTON */
+
+.music-control{
+
+position:fixed;
+
+bottom:30px;
+left:30px;
+
+z-index:9999;
+
+padding:15px 25px;
+
+border:none;
+border-radius:20px;
+
+background:
+linear-gradient(45deg,#ff0080,#ff4da6);
+
+color:white;
+
+font-size:18px;
+font-weight:bold;
+
+cursor:pointer;
+
+box-shadow:
+0 10px 30px rgba(255,20,147,.4);
+
+transition:.4s;
+}
+
+.music-control:hover{
+transform:scale(1.08);
+}
+
+/* FINAL */
+
+.final{
+height:100vh;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.final h1{
+font-size:120px;
+color:#ff7bc0;
+text-shadow:0 0 40px #ff0080;
+}
+
+.final p{
+margin-top:30px;
+font-size:35px;
+max-width:1000px;
+line-height:2;
+color:#ffe1ee;
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.05);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeOpen{
+from{
+opacity:0;
+transform:scale(1.1);
+filter:blur(20px);
+}
+to{
+opacity:1;
+transform:scale(1);
+filter:blur(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+
+<!-- حط رابط الموسيقى هنا -->
+
+<source src="music/Albumaty.Com_mdht_salh_nwrt_klby.mp3" type="audio/mp3">
+
+</audio>
+
+<!-- زرار الموسيقى -->
+
+<button class="music-control" onclick="toggleMusic()">
+
+🎵 تشغيل / إيقاف الموسيقى
+
+</button>
+
+<!-- LOGIN PAGE -->
+
+<div class="login-page" id="loginPage">
+
+<div class="login-box">
+
+<h1>صفحة الذكريات ❤</h1>
+
+<p>
+ادخل كلمة السر للدخول إلى عالمنا ✨
+</p>
+
+<div class="input-box">
+<input type="text" id="username" placeholder="اسم المستخدم">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="كلمة المرور">
+</div>
+
+<button class="login-btn" onclick="login()">
+دخول
+</button>
+
+<div class="error" id="errorMsg">
+البيانات غير صحيحة 💔
+</div>
+
+</div>
+</div>
+
+<!-- MAIN -->
+
+<div class="main-page" id="mainPage">
+
+<section class="hero">
+
+<h1>انتي اجمل صدفة ❤</h1>
+
+<p>
+من اول لحظة شوفتك فيها وانا حسيت ان الدنيا كلها اتغيرت...
+كل ثانية معاكي بقت ذكرى بحبها أكتر من اللي قبلها.
+</p>
+
+</section>
+
+<section>
+
+<h1 class="section-title">
+بداية حكايتنا ✨
+</h1>
+
+<div class="timeline">
+
+<div class="glass-card">
+<h2>🌹 أول مرة</h2>
+<p>
+اليوم اللي شوفتك فيه لأول مرة كان بداية كل حاجة حلوة.
+</p>
+</div>
+
+<div class="glass-card">
+<h2>💖 أول ديت</h2>
+<p>
+أول خروجة بينا كانت مليانة راحة وضحك وكأننا نعرف بعض من سنين.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="countdown">
+
+<h1 class="section-title">
+هنتجوز امتى 👰🤵
+</h1>
+
+<div class="timer">
+
+<div class="time-box">
+<span id="years">2</span>
+<p>سنة</p>
+</div>
+
+<div class="time-box">
+<span id="days">0</span>
+<p>يوم</p>
+</div>
+
+<div class="time-box">
+<span id="hours">0</span>
+<p>ساعة</p>
+</div>
+
+<div class="time-box">
+<span id="minutes">0</span>
+<p>دقيقة</p>
+</div>
+
+<div class="time-box">
+<span id="seconds">0</span>
+<p>ثانية</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="quote">
+كل يوم معاكي بحس إني بكسب الدنيا كلها ❤
+</div>
+
+<div class="quote">
+ضحكتك هي الحاجة الوحيدة اللي قادرة تصلح يومي 🌸
+</div>
+
+<div class="quote">
+أنا مش بحبك وبس... أنا مطمن معاكي ✨
+</div>
+
+<div class="quote">
+كل الطرق كانت بتوصلني ليكي من البداية 💕
+</div>
+
+</section>
+
+<section>
+
+<h1 class="section-title">
+حياتي معاكي 📸
+</h1>
+
+<div class="gallery-grid">
+
+<img src="imge/1.jpeg">
+<img src="imge/11.jpeg">
+<img src="imge/2.jpeg">
+<img src="imge/22.jpeg">
+<img src="imge/222.jpeg">
+<img src="imge/2222.jpeg">
+<img src="imge/3.jpeg">
+<img src="imge/33.jpeg">
+<img src="imge/333.jpeg">
+<img src="imge/4.jpeg">
+<img src="imge/44.jpeg">
+<img src="imge/444.jpeg">
+<img src="imge/5.jpeg">
+<img src="imge/55.jpeg">
+<img src="imge/555.jpeg">
+<img src="imge/5555.jpeg">
+<img src="imge/55555.jpeg">
+<img src="imge/555555.jpeg">
+<img src="imge/6.jpeg">
+<img src="imge/66.jpeg">
+<img src="imge/666.jpeg">
+<img src="imge/7.jpeg">
+<img src="imge/77.jpeg">
+<img src="imge/777.jpeg">
+<img src="imge/7777.jpeg">
+<img src="imge/88.jpeg">
+<img src="imge/8.jpeg">
+<img src="imge/888.jpeg">
+
+</div>
+
+</section>
+
+<section>
+
+<h1 class="section-title">
+قصايد ليكي ✨
+</h1>
+
+<div class="poems-grid">
+
+<div class="poem-card">
+
+<h2>وحينَ رأيتُكِ❤</h2>
+
+<p>
+    وحينَ رأيتُكِ،
+أدركتُ أنَّ القلبَ قد يختارُ مصيرَهُ من نظرةٍ واحدة،
+وأنَّ بعضَ الوجوه
+لا تُشبه البشر…
+بل تُشبه الطمأنينة.
+
+رأيتُكِ
+فخفتَتْ ضوضاءُ العالمِ داخلي،
+وكأنَّ روحِي كانت تركضُ طويلًا
+ثم وصلت إليكِ… فهدأت.
+
+ومنذ تلك اللحظة،
+وأنا كلما نظرتُ إليكِ
+ازددتُ يقينًا
+أنَّ الجمالَ الحقيقي
+ليس ما تراه العين،
+بل ما يشعرُ به القلب
+حين يراكِ.
+</p>
+
+</div>
+
+<div class="poem-card">
+
+<h2>نورْتِ قلبي…🌹</h2>
+
+<p>نورْتِ قلبي…
+لا كضوءٍ يمرُّ سريعًا،
+بل كفجرٍ
+أعادَ للحياةِ معناها بعد طولِ عتمة.
+
+منذُ جئتِ
+وأنا أشعرُ أنَّ الأشياءَ أصبحت ألطف،
+وأنَّ قلبي تعلَّم أخيرًا
+كيف يطمئن.
+
+أنتِ لستِ حبًّا عابرًا،
+أنتِ النورُ الذي إذا اقترب
+اختفى كلُّ ما كان يُثقِلُ روحي.
+
+وفي كلِّ مرةٍ أنظرُ إليكِ،
+أشعرُ أنَّ الله
+أرسلَ إليَّ قلبًا
+ليُصلح بي ما أفسدته الأيام.
+
+فنورْتِ قلبي…
+حتى لم يَعُد يعرفُ طريقًا
+سواكِ.
+</p>
+
+</div>
+
+<div class="poem-card">
+
+<h2>أحبكِ…✨</h2>
+
+<p>أحبكِ…
+ولا أعشقُ سواكِ،
+كأنَّ قلبي منذ خُلِق
+وهو يعرفُ طريقَه إليكِ وحدكِ.
+
+أراكِ
+فتسقطُ من عينيَّ
+كلُّ الوجوه،
+وكأنَّ الجمالَ
+اكتفى بكِ
+ولم يترك لغيركِ شيئًا.
+
+أحبكِ
+حبًّا يجعلني كلما اقتربتِ
+أشعرُ أنَّ الحياة
+أصبحت أخفَّ على قلبي.
+
+ولا أعشقُ سواكِ،
+لأنَّ روحي حين وجدتكِ
+أغلقت أبوابها
+واختارت البقاء معكِ إلى الأبد.
+</p>
+
+
+</section>
+
+<section class="final">
+
+<h1>بحبك ❤</h1>
+
+<p>
+ومهما الدنيا تتغير...
+انتي أجمل حاجة حصلتلي وهفضل أختارك كل يوم.
+</p>
+
+</section>
+
+</div>
+
+<script>
+
+const correctUsername = 'love you hager';
+const correctPassword = '9/10/2025';
+
+function login(){
+
+const username =
+document.getElementById('username').value;
+
+const password =
+document.getElementById('password').value;
+
+if(
+username.toLowerCase() === correctUsername.toLowerCase()
+&&
+password === correctPassword
+){
+
+document.getElementById('music').play();
+
+for(let i=0;i<80;i++){
+
+const heart = document.createElement('div');
+
+heart.innerHTML='❤';
+
+heart.style.position='fixed';
+
+heart.style.left=Math.random()*100+'vw';
+heart.style.top=Math.random()*100+'vh';
+
+heart.style.fontSize=
+Math.random()*40+20+'px';
+
+heart.style.color=
+`hsl(${Math.random()*40+320},100%,70%)`;
+
+heart.style.zIndex='9999';
+
+heart.style.pointerEvents='none';
+
+heart.style.transition='2s ease-out';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.style.transform=
+`translate(
+${(Math.random()-0.5)*1000}px,
+${(Math.random()-0.5)*1000}px
+)
+scale(0)
+rotate(${Math.random()*720}deg)`;
+
+heart.style.opacity='0';
+
+},50);
+
+setTimeout(()=>{
+heart.remove();
+},2200);
+
+}
+
+document.getElementById('loginPage').style.transition='1.5s';
+
+document.getElementById('loginPage').style.transform=
+'scale(1.3) rotate(8deg)';
+
+document.getElementById('loginPage').style.opacity='0';
+
+setTimeout(()=>{
+
+document.getElementById('loginPage').style.display='none';
+
+document.getElementById('mainPage').style.display='block';
+
+document.getElementById('mainPage').style.animation=
+'fadeOpen 2s ease';
+
+document.body.style.overflowY='auto';
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+},1600);
+
+}else{
+
+document.getElementById('errorMsg').style.display='block';
+
+}
+
+}
+
+/* تشغيل وايقاف الموسيقى */
+
+function toggleMusic(){
+
+const music =
+document.getElementById('music');
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+}
+
+const targetDate =
+new Date('2029-01-01T00:00:00').getTime();
+
+setInterval(()=>{
+
+const now = new Date().getTime();
+
+let distance = targetDate - now;
+
+const years =
+Math.floor(distance / (1000 * 60 * 60 * 24 * 365));
+
+distance %= (1000 * 60 * 60 * 24 * 365);
+
+const days =
+Math.floor(distance / (1000 * 60 * 60 * 24));
+
+distance %= (1000 * 60 * 60 * 24);
+
+const hours =
+Math.floor(distance / (1000 * 60 * 60));
+
+distance %= (1000 * 60 * 60);
+
+const minutes =
+Math.floor(distance / (1000 * 60));
+
+distance %= (1000 * 60);
+
+const seconds =
+Math.floor(distance / 1000);
+
+document.getElementById('years').innerHTML = years;
+document.getElementById('days').innerHTML = days;
+document.getElementById('hours').innerHTML = hours;
+document.getElementById('minutes').innerHTML = minutes;
+document.getElementById('seconds').innerHTML = seconds;
+
+},1000);
+
+</script>
+
+</body>
+</html>
